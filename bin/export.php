@@ -1,6 +1,5 @@
 <?php declare(strict_types=1);
 
-// Render the real Nette pages; do not keep a second set of HTML templates.
 $root = dirname(__DIR__);
 $output = $root . '/dist';
 foreach ([$output, $root . '/temp'] as $directory) {
@@ -28,7 +27,6 @@ try {
         if (!$html || !str_contains($html, '<html lang="en"')) {
             throw new RuntimeException("Failed to render $page.html.");
         }
-        // Keep links relative so /osu-rewb/ works on GitHub Pages too.
         $html = str_replace(["http://127.0.0.1:$port/", 'href="/', 'action="/'], ['', 'href="', 'action="'], $html);
         $html = preg_replace('/<input[^>]+name="_do"[^>]*>/', '', $html);
         file_put_contents("$output/$page.html", $html);

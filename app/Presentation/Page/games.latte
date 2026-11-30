@@ -30,7 +30,6 @@
         initComplete() {
             const table = this.api().table();
             table.container().querySelector('.dt-search input').maxLength = 200;
-            // Keep DataTables controls outside the horizontal scroll area.
             $(table.node()).wrap('<div class="table-responsive" tabindex="0" role="region" aria-label="Game catalogue"></div>');
             document.getElementById('gameTableContainer').classList.remove('table-responsive');
         },

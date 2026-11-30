@@ -1,6 +1,5 @@
 'use strict';
 
-// Bootstrap handles the navigation, tabs, carousel and modal itself.
 const details = document.getElementById('gameDetails');
 details?.addEventListener('show.bs.modal', (event) => {
     const game = event.relatedTarget?.dataset;
@@ -17,7 +16,6 @@ details?.addEventListener('show.bs.modal', (event) => {
 
 const carousel = document.getElementById('featuredGames');
 if (carousel) {
-    // The pause button controls cycling, even after using the arrows or swiping.
     const slider = bootstrap.Carousel.getOrCreateInstance(carousel, { pause: false });
     const pause = document.getElementById('carouselPause');
     function setPaused(paused) {
@@ -97,7 +95,6 @@ if (planner) {
         showStatus('Your plan has been saved in this browser.', 'success');
     });
 
-    // The online export saves one plan in the browser instead of using PHP.
     if (isStatic) {
         controls.save.disabled = false;
         try {
@@ -107,7 +104,6 @@ if (planner) {
                 for (const name of fields) {
                     const input = controls[name];
                     input.value = plan[name].trim();
-                    // Older saved plans may have whole numbers such as 3.0.
                     if (input.type === 'number' && Number.isInteger(input.valueAsNumber)) {
                         input.value = String(input.valueAsNumber);
                     }

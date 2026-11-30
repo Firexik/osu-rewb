@@ -40,7 +40,6 @@ final class PagePresenter extends Presenter
         if (getenv('APP_EXPORT') !== '1') {
             $form->addProtection('Your session has expired. Reload the page and try again.');
         }
-        // Require a visible character. Nette also puts this pattern in the HTML.
         $visibleText = '.*[^\s\p{Cf}].*';
         $form->addText('planName', 'Plan name')
             ->setRequired('Enter a plan name.')
@@ -74,7 +73,6 @@ final class PagePresenter extends Presenter
         $form->addCheckbox('confirm', 'I understand that this plan is saved for this browser only.')->setRequired('Confirm where your plan is saved.');
         $form->addSubmit('save', 'Save');
 
-        // Check the submitted values before treating them as text or checkboxes.
         $form->onValidate[] = function (Form $form): void {
             $post = $this->getHttpRequest()->getPost();
             foreach ($form->getControls() as $control) {
