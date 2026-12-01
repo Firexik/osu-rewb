@@ -47,7 +47,8 @@ final class PagePresenter extends Presenter
             ->addRule(Form::MaxLength, 'Use at most 80 characters for the plan name.', 80);
         $form->addSelect('game', 'Game', array_column($this->catalog->getAll(), 'title', 'id'))->setPrompt('Choose a game')->setRequired('Choose a game.');
         $form->addText('nickname', 'Nickname (optional)')->addRule(Form::MaxLength, 'Use at most 40 characters.', 40);
-        $form->addSelect('platform', 'Platform', ['PC' => 'PC', 'PlayStation' => 'PlayStation', 'Xbox' => 'Xbox', 'Switch' => 'Nintendo Switch'])->setRequired('Choose a platform.');
+        $form->addSelect('platform', 'Platform', ['PC' => 'PC', 'PlayStation' => 'PlayStation', 'Xbox' => 'Xbox', 'Switch' => 'Nintendo Switch'])
+            ->setPrompt('Choose a platform')->setDefaultValue('PC')->setRequired('Choose a platform.');
         $form->addText('startDate', 'Start date')
             ->setHtmlType('date')
             ->setHtmlAttribute('max', '9999-12-31')
@@ -63,7 +64,8 @@ final class PagePresenter extends Presenter
             ->setDefaultValue(60)->setRequired('Enter the session length.')
             ->addRule(Form::Range, 'Choose 15 to 240 minutes.', [15, 240]);
         $form->addRadioList('mode', 'Play style', ['solo' => 'Solo', 'friends' => 'With friends'])->setDefaultValue('solo')->setRequired('Choose a play style.');
-        $form->addSelect('pace', 'Pace', ['Relaxed' => 'Relaxed', 'Balanced' => 'Balanced', 'Challenging' => 'Challenging'])->setDefaultValue('Balanced')->setRequired('Choose a pace.');
+        $form->addSelect('pace', 'Pace', ['Relaxed' => 'Relaxed', 'Balanced' => 'Balanced', 'Challenging' => 'Challenging'])
+            ->setPrompt('Choose a pace')->setDefaultValue('Balanced')->setRequired('Choose a pace.');
         $form->addText('goal', 'Session goal')
             ->setRequired('Enter a small goal.')
             ->addRule(Form::Pattern, 'Enter a goal with a visible character.', $visibleText)
